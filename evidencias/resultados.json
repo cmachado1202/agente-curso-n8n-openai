@@ -25,7 +25,7 @@
     },
     {
       "etapa": "CP3",
-      "resultado": "Gmail draft creado. Respuesta: He preparado el borrador en Gmail con los detalles para la confirmación de la reserva."
+      "resultado": "No se confirmó creación de borrador. La respuesta del agente no bastaba como evidencia; Gmail devuelve error OAuth."
     },
     {
       "etapa": "final",
@@ -50,11 +50,25 @@
       "status": "success",
       "route": "atencion_normal",
       "resultado": "Limitó respuesta al restaurante"
+    },
+    {
+      "etapa": "final",
+      "ejecucion": "827074",
+      "duracionMs": 12772,
+      "tokensObservadosEnUI": 1318,
+      "resultado": "Memoria recordó Ana. Gmail falló por OAuth y el agente afirmó éxito incorrectamente. No cuenta como creación de borrador."
+    },
+    {
+      "etapa": "final",
+      "ejecucion": "827091",
+      "resultado": "Validación corregida bloqueó la confirmación de borrador y devolvió fallback",
+      "status": "fallback"
     }
   ],
   "limitaciones": [
     "No se probó un fallo real del proveedor",
     "Error Trigger configurado y publicado, pendiente de prueba controlada",
-    "Tokens reales no reportados"
+    "Tokens reales no reportados",
+    "Gmail requiere reconexión OAuth. Entrega pendiente hasta probar dos herramientas funcionales."
   ]
 }
