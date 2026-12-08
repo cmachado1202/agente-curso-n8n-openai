@@ -124,7 +124,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "parameters": {
-        "jsCode": "const raw=String($json.output ?? '').trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'');let x;try{x=JSON.parse(raw)}catch{throw new Error('La salida del agente no es JSON valido')}if(typeof x.reply!=='string'||!x.reply.trim()||!['NORMAL','URGENTE'].includes(x.priority)||!['respuesta','slack','borrador'].includes(x.action))throw new Error('Salida fuera del esquema permitido');return [{json:{reply:x.reply.slice(0,2000),priority:x.priority,action:x.action}}];"
+        "jsCode": "const raw=String($json.output ?? '').trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'');\nlet x;try{x=JSON.parse(raw)}catch{throw new Error('La salida del agente no es JSON valido')}\nif(typeof x.reply!=='string'||!x.reply.trim()||!['NORMAL','URGENTE'].includes(x.priority)||!['respuesta','slack','borrador'].includes(x.action))throw new Error('Salida fuera del esquema permitido');\nfunction confirmed(name,action){try{const items=$(name).all();const content=JSON.stringify(items);if(/error|revoked|expired|reconnect|could not/i.test(content))return false;return items.some(item=>{const j=item.json;return action==='borrador'?typeof j.id==='string'&&j.id.length>0:j.ok===true&&typeof j.ts==='string';});}catch{return false;}}\nif(x.action==='borrador'&&!confirmed('Crear borrador Gmail','borrador'))throw new Error('Gmail no confirmo un borrador creado');\nif(x.action==='slack'&&!confirmed('Avisar equipo Slack','slack'))throw new Error('Slack no confirmo un aviso publicado');\nreturn [{json:{reply:x.reply.slice(0,2000),priority:x.priority,action:x.action}}];"
       },
       "position": [
         650,
