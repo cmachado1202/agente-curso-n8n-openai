@@ -1,0 +1,59 @@
+{
+  "name": "PF - Mesa Norte - Errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "r-errortrigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0C8PCHTNCQ",
+          "mode": "id"
+        },
+        "text": "={{ '[CODERHOUSE · ERROR] Fallo de ejecucion ' + ($json.execution?.id || 'sin ID') + '. Revisar historial de n8n; no se incluyen datos de usuarios.' }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "r-erroralert",
+      "name": "Alerta de error",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1460,
+        800
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Alerta de error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
