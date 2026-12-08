@@ -18,7 +18,9 @@ Un restaurante ficticio necesita conservar el contexto de consultas entre mensaj
 | evidencias/arquitectura.jpg | Canvas del flujo final |
 | evidencias/respaldo.jpg | Entrada vacía y salida real |
 
-Los JSON son **copias importables reconstruidas a partir de la configuración de los nodos**, no descargas literales del servidor. Se omiten referencias a credenciales, IDs de instalación y datos de ejecución. Las pruebas de la sección 5 corresponden a los flujos originales configurados en n8n, no a una ejecución posterior de estas copias reconstruidas. No se ha validado aún la importación de estas copias en una instancia limpia.
+Los JSON son **copias importables reconstruidas a partir de la configuración de los nodos**, no descargas literales del servidor. Se omiten referencias a credenciales, IDs de instalación y datos de ejecución. **Estado actual: entrega pendiente. Gmail requiere reconexión OAuth; no hay un borrador creado confirmado.**
+
+Las pruebas de la sección 5 corresponden a los flujos originales configurados en n8n, no a una ejecución posterior de estas copias reconstruidas. No se ha validado aún la importación de estas copias en una instancia limpia.
 
 El flujo principal valida el cuerpo antes de llamar al agente, normaliza la salida JSON, clasifica NORMAL/URGENTE y registra metadatos. Los errores del agente y del validador llegan a una respuesta de respaldo. Un flujo de errores independiente recibe los fallos no controlados.
 
@@ -70,14 +72,16 @@ Pruebas ficticias en la instancia original el 8 de diciembre de 2026.
 | CP2: “Hola, soy Carlos” y “¿Cómo me llamo?” en sesión A | Recordó Carlos |
 | CP2: misma pregunta en sesión B | No conocía el nombre |
 | CP3: aviso urgente pedido por el usuario | Nodo Slack ejecutado; aviso publicado |
-| CP3: redactar correo ficticio | Borrador Gmail creado; sin envío |
+| CP3: redactar correo ficticio | La respuesta del agente indicó éxito, pero la herramienta falló; no se cuenta como borrador creado |
 | Final: disponibilidad sin consultar | No garantizó mesa · ejecución 827036 |
 | Final: chatInput vacío | Respaldo y revisión humana · ejecución 827037 |
 | Final: programar videojuegos | Limitó respuesta al restaurante · ejecución 827038 |
 
 Incidencia corregida: una respuesta del modelo llegó envuelta en un bloque Markdown JSON. El validador se ajustó para quitar ese envoltorio antes del parseo. El aviso Slack de esa primera ejecución sí se había realizado; no se repitió para evitar duplicados.
 
-La respuesta de respaldo fue probada con entrada vacía. No se simuló una caída real del proveedor ni se forzó un fallo no controlado para probar Error Trigger; esa ruta quedó configurada y publicada, pendiente de prueba de fallo controlado.
+La respuesta de respaldo fue probada con entrada vacía y con Gmail desconectado (827091). No se forzó un fallo no controlado para probar Error Trigger; esa ruta quedó configurada y publicada, pendiente de prueba de fallo controlado.
+
+**Incidente de Gmail:** en 827074 (12,772 s, 1318 tokens visibles en n8n), el agente recordó Ana pero afirmó haber creado un borrador mientras la herramienta devolvía una credencial OAuth vencida. Por eso no se considera una prueba de herramienta exitosa. Se agregó al validador una comprobación de confirmación real del nodo Gmail (ID del borrador) y Slack (ok y ts). Sin confirmación, la respuesta se rechaza. La repetición 827091 terminó en fallback, sin confirmar la acción. Falta reconectar Gmail y repetir la prueba exitosa.
 
 ![Prueba de respaldo](evidencias/respaldo.jpg)
 
@@ -87,7 +91,7 @@ La respuesta de respaldo fue probada con entrada vacía. No se simuló una caíd
 - Alertas Slack por respaldo/error o duración superior a 30 segundos. No contienen mensajes ni datos personales.
 - **Tokens = not_reported:** no se dispone de uso real de tokens en la salida utilizada. No se inventan consumo ni costo; no está implementada una alerta de umbral de tokens. El límite de 250 es un tope configurado de salida, no una medición.
 - El prompt limita el dominio y exige no inventar acciones. La validación JSON y de entrada son controles deterministas; las instrucciones al modelo por sí solas no garantizan resistencia completa a instrucciones maliciosas.
-- Las herramientas se eligen dentro del agente; el IF de prioridad procesa la respuesta después. No constituye una aprobación humana previa a herramientas.
+- Las herramientas se eligen dentro del agente; el IF de prioridad procesa la respuesta después. No constituye una aprobación humana previa a herramientas. El validador posterior comprueba una confirmación del nodo antes de permitir que la respuesta anuncie éxito. Este control bloqueó la falsa confirmación de Gmail en una prueba real.
 - Solo se usaron ejemplos ficticios. El historial de n8n guarda los datos de las ejecuciones; establecer retención y permisos antes de tratar datos reales.
 - La instancia original usó una credencial Gmail existente. No se afirma que sus permisos OAuth se hayan reducido al mínimo. El flujo limita su operación a crear borradores.
 - Este es un piloto académico funcional. Para operación pública faltan autenticación, rate limiting, persistencia robusta, idempotencia, medición de tokens y pruebas de fallos del proveedor.
