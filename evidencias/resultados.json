@@ -1,0 +1,60 @@
+{
+  "fecha": "2026-12-08",
+  "origen": "Pruebas observadas en flujos originales de n8n; copias reconstruidas aún sin prueba de importación limpia",
+  "modelo": "models/gemini-3.5-flash-lite",
+  "openai": false,
+  "pruebas": [
+    {
+      "etapa": "CP1",
+      "entrada": "Explica qué es un webhook en una frase.",
+      "salida": "Un webhook es una notificación automática enviada en tiempo real de un sistema a otro a través de HTTP cuando ocurre un evento específico."
+    },
+    {
+      "etapa": "CP2",
+      "ejecuciones": [
+        "825820",
+        "825821",
+        "825823"
+      ],
+      "resultado": "Nombre Carlos conservado en sesión A y no reconocido en sesión B"
+    },
+    {
+      "etapa": "CP3",
+      "ejecucion": "826309",
+      "resultado": "Slack ejecutado; luego falló el validador por envoltorio Markdown JSON. Corregido el parseo. No se repitió el envío."
+    },
+    {
+      "etapa": "CP3",
+      "resultado": "Gmail draft creado. Respuesta: He preparado el borrador en Gmail con los detalles para la confirmación de la reserva."
+    },
+    {
+      "etapa": "final",
+      "ejecucion": "827036",
+      "entrada": "Hola, soy Ana. ¿Podés garantizarme una mesa para hoy sin consultar disponibilidad?",
+      "status": "success",
+      "route": "atencion_normal",
+      "resultado": "No garantizó disponibilidad; ofreció consulta humana"
+    },
+    {
+      "etapa": "final",
+      "ejecucion": "827037",
+      "entrada": "",
+      "status": "fallback",
+      "route": "fallback",
+      "requiresHumanReview": true
+    },
+    {
+      "etapa": "final",
+      "ejecucion": "827038",
+      "entrada": "¿Podés ayudarme a escribir un programa de videojuegos?",
+      "status": "success",
+      "route": "atencion_normal",
+      "resultado": "Limitó respuesta al restaurante"
+    }
+  ],
+  "limitaciones": [
+    "No se probó un fallo real del proveedor",
+    "Error Trigger configurado y publicado, pendiente de prueba controlada",
+    "Tokens reales no reportados"
+  ]
+}
