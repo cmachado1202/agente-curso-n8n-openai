@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-19",
+  "executionId": "887693",
+  "duracion_total_ms": 2027,
+  "duracion_gmail_ms": 442,
+  "tokens_visibles_historial": 1542,
+  "input": {
+    "chatInput": "Crea un borrador académico en Gmail para consultar disponibilidad de una mesa para cuatro personas en Mesa Norte. No lo envíes. Asunto: Prueba final de integracion Coderhouse.",
+    "sessionId": "curso-final-gmail-20261219-c"
+  },
+  "output": {
+    "reply": "¡Hola! He creado con éxito el borrador en Gmail con el asunto indicado para tu revisión.",
+    "priority": "NORMAL",
+    "action": "borrador",
+    "route": "atencion_normal",
+    "requiresHumanReview": false,
+    "status": "success",
+    "executionId": "887693"
+  },
+  "gmail": {
+    "id": "r6663145149554064579",
+    "message": {
+      "id": "1a2905957de09c5d",
+      "threadId": "1a2905957de09c5d",
+      "labelIds": [
+        "DRAFT"
+      ]
+    }
+  },
+  "envio_correo": false,
+  "nota": "Prueba ficticia real en la instancia original. requiresHumanReview identifica la rama normal y no autoriza enviar el borrador."
+}
