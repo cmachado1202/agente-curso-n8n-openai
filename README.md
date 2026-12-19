@@ -17,7 +17,7 @@ Un restaurante ficticio necesita conservar el contexto de consultas entre mensaj
 | evidencias/resultados.json | Casos y resultados observados |
 | evidencias/arquitectura.jpg | Canvas del flujo final |
 | evidencias/respaldo.jpg | Entrada vacía y salida real |
-| evidencias/gmail_20261219.jpg | Ejecución 887693: borrador real, input, output y duración |
+| Captura adjunta en la sección de cierre | Ejecución 887693: borrador real, input, output y duración |
 | evidencias/gmail_20261219.json | Solicitud y respuesta exactas de la prueba final |
 | test_validator.cjs | Regresión local de esquema y confirmación de herramientas |
 
@@ -120,7 +120,9 @@ Respuesta exacta de la URL de producción:
 
 `requiresHumanReview=false` corresponde a la rama normal del prototipo; **no autoriza enviar el borrador**. Su revisión y eventual envío siguen siendo manuales. Se aislaron las pruebas de Gmail en una copia de test con el caso Slack desactivado. Las rutas de monitoreo del flujo original generaron sus alertas de respaldo en los intentos fallidos.
 
-![Borrador de Gmail confirmado en la ejecución final](evidencias/gmail_20261219.jpg)
+![Borrador de Gmail confirmado en la ejecución final](https://github.com/user-attachments/assets/82c12083-8d9f-43eb-997d-106c15fb55f2)
+
+Regresión local: `node test_validator.cjs` aprobó 14 casos de esquema, normalización y confirmación de herramientas; incluye rechazos de acciones sin prueba real, errores del proveedor, etiqueta DRAFT ausente y confirmaciones de otra herramienta.
 
 ## 6. Operación, límites y mejoras
 - Reintentos del agente: tres intentos, espera de 1000 ms. Las herramientas con efectos externos no son idempotentes: un reintento podría duplicar un aviso o borrador. Usar solo datos y canales de prueba hasta añadir claves de idempotencia.
